@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Countdown to 06 Oct 2025</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      text-align: center;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    h1 {
+      font-size: clamp(1.5rem, 5vw, 2.5rem);
+      margin-bottom: 20px;
+    }
+    .countdown {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      font-size: clamp(1.2rem, 4vw, 2rem);
+      font-weight: bold;
+      max-width: 600px;
+    }
+    .countdown div {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 15px;
+      border-radius: 12px;
+      min-width: 70px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      flex: 1 1 100px;
+    }
+    .label {
+      font-size: 0.8rem;
+      font-weight: normal;
+      margin-top: 5px;
+      display: block;
+    }
+    #message {
+      margin-top: 30px;
+      font-size: clamp(1rem, 3.5vw, 1.3rem);
+      font-style: italic;
+      color: #ffd369;
+      animation: fadeIn 2s ease-in-out;
+      max-width: 90%;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Countdown to 6 October 2025</h1>
+  <div class="countdown">
+    <div><span id="days">0</span><span class="label">Days</span></div>
+    <div><span id="hours">0</span><span class="label">Hours</span></div>
+    <div><span id="minutes">0</span><span class="label">Minutes</span></div>
+    <div><span id="seconds">0</span><span class="label">Seconds</span></div>
+  </div>
+  <div id="message">Stay focused. Your big day is coming!</div>
+
+  <script>
+    const targetDate = new Date("2025-10-06T00:00:00").getTime();
+
+    const messages = [
+      "Greatness takes time. Keep going!",
+      "Every second counts — make today productive.",
+      "Future you will thank present you.",
+      "Stay consistent. October 6 is waiting for you.",
+      "Discipline today = success tomorrow.",
+      "Your hard work will shine on the big day!"
+    ];
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        document.querySelector(".countdown").innerHTML = "It's time! 🚀";
+        document.getElementById("message").innerText = "The journey begins now!";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById("days").innerText = days;
+      document.getElementById("hours").innerText = hours;
+      document.getElementById("minutes").innerText = minutes;
+      document.getElementById("seconds").innerText = seconds;
+    }
+
+    function changeMessage() {
+      const randomIndex = Math.floor(Math.random() * messages.length);
+      document.getElementById("message").innerText = messages[randomIndex];
+    }
+
+    setInterval(updateCountdown, 1000);
+    setInterval(changeMessage, 15000);
+    updateCountdown();
+  </script>
+</body>
+</html>
